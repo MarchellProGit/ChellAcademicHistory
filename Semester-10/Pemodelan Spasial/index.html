@@ -2,10 +2,24 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Atlas Kerawanan Longsor Desa Tajuk &mdash; Pemodelan Spasial</title>
     <meta name="description" content="Atlas 3D kerawanan longsor Desa Tajuk, Kecamatan Getasan, Kabupaten Semarang. Model AHP empat parameter pada grid 30 meter, tervalidasi kejadian BPBD 28 Februari 2024.">
     <meta name="theme-color" content="#f7f4ec">
+    <link rel="canonical" href="https://chellacademic.example/semester-10/pemodelan-spasial/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Atlas Kerawanan Longsor Desa Tajuk — Pemodelan Spasial">
+    <meta property="og:description" content="Atlas 3D kerawanan longsor Desa Tajuk, Kecamatan Getasan, Kabupaten Semarang. Model AHP empat parameter pada grid 30 meter, tervalidasi kejadian BPBD 28 Februari 2024.">
+    <meta property="og:image" content="assets/peta-zonasi-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://chellacademic.example/semester-10/pemodelan-spasial/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Atlas Kerawanan Longsor Desa Tajuk — Pemodelan Spasial">
+    <meta name="twitter:description" content="Atlas 3D kerawanan longsor Desa Tajuk, model AHP empat parameter pada grid 30 meter.">
+    <meta name="twitter:image" content="assets/peta-zonasi-og.jpg">
+    <!-- TODO(assets): ganti og:image dengan file WebP/JPG 1200x630 yang sudah dioptimasi dan upload ke /assets -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Atlas Kerawanan Longsor Desa Tajuk — Pemodelan Spasial","description":"Atlas 3D kerawanan longsor Desa Tajuk, Kecamatan Getasan, Kabupaten Semarang. Model AHP empat parameter pada grid 30 meter, tervalidasi kejadian BPBD 28 Februari 2024.","author":{"@type":"Person","name":"Marchell Adi Pratama"},"about":"Pemodelan Spasial Kerawanan Longsor","inLanguage":"id-ID"}</script>
     <style>
 
         /* =========================================================
@@ -18,13 +32,13 @@
             --card: #ffffff;
             --ink: #1a2b26;
             --ink-2: #3d514a;
-            --mute: #76847e;
+            --mute: #5e6e67;
             --line: #e5dfd1;
             --line-2: #d3cbb8;
             --accent: #1f4b3d;
             --accent-2: #2f6b56;
             --accent-soft: #e9f0eb;
-            --ochre: #a9762e;
+            --ochre: #8a5e20;
             --ochre-soft: #f6eddc;
             --danger: #a63d2f;
             --h1: #2e7d4f;
@@ -58,6 +72,24 @@
             outline-offset: 2px;
         }
         ::selection { background: #cfe2d7; }
+
+        .skip-link {
+            position: absolute;
+            top: 8px;
+            left: 12px;
+            z-index: 999;
+            padding: 8px 14px;
+            background: var(--ink);
+            color: #fff;
+            font-family: var(--sans);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transform: translateY(-150%);
+            transition: transform 0.16s ease;
+        }
+        .skip-link:focus { transform: translateY(0); }
 
         #canvas-container {
             position: absolute;
@@ -956,17 +988,18 @@
         .cover-hero h1 {
             font-family: var(--serif);
             font-weight: 700;
-            font-size: clamp(2.4rem, 5.3vw, 4.55rem);
-            line-height: 1.03;
-            letter-spacing: -0.035em;
-            max-width: 17ch;
+            font-size: clamp(2rem, 4.2vw, 3.5rem);
+            line-height: 1.07;
+            letter-spacing: -0.03em;
+            max-width: 19ch;
             margin: 0 0 22px;
             color: var(--ink);
+            text-wrap: balance;
         }
         .cover-hero h1 em { font-style: italic; color: var(--accent); }
         .deck {
             font-size: clamp(0.98rem, 1.15vw, 1.06rem);
-            line-height: 1.8;
+            line-height: 1.65;
             color: var(--ink-2);
             max-width: 62ch;
             margin: 0 0 8px;
@@ -1013,8 +1046,9 @@
             width: 100%;
             height: auto;
             border-radius: 5px;
-            aspect-ratio: 810 / 880;
-            object-fit: cover;
+            aspect-ratio: auto;
+            object-fit: contain;
+            background: #fff;
         }
         .plate-cap {
             display: flex;
@@ -2398,6 +2432,7 @@
 
     </script>
 </head>
+    <a class="skip-link" href="#cover">Lompat ke konten</a>
     <div id="canvas-container"></div>
     <div id="sheet-backdrop" class="sheet-backdrop" onclick="closeAllSheets()"></div>
 
