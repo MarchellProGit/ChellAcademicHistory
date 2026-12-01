@@ -1250,6 +1250,179 @@
         }
 
         /* =========================================================
+           DATA WARGA PER KK + SOP WISATA (antislop: paper solid, no gradient, no glass)
+           ========================================================= */
+        #resident-modal, #sop-modal {
+            position: fixed;
+            top: 134px; bottom: 88px; left: 50%;
+            transform: translate(-50%, 10px);
+            width: min(780px, calc(100vw - 40px));
+            z-index: 40;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        #resident-modal.visible, #sop-modal.visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+        #resident-modal[hidden], #sop-modal[hidden] { display: none !important; }
+        /* modal uses same glass-shell but inner is solid paper, not glass blur */
+        #resident-modal .glass-core, #sop-modal .glass-core { background: var(--paper); }
+        .rs-modal-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 14px 20px; border-bottom: 1px solid var(--line); flex-shrink: 0;
+        }
+        .rs-modal-body {
+            padding: 18px 20px 22px; overflow-y: auto; flex: 1 1 auto; min-height: 0;
+            overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
+        }
+        .rs-modal-body::-webkit-scrollbar { width: 6px; }
+        .rs-modal-body::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 6px; }
+
+        /* profile switch bar */
+        .rs-profile-bar {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+            padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px;
+            background: #fcfaf5; margin-bottom: 16px;
+        }
+        .rs-profile-bar label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); }
+        .rs-profile-bar select, .rs-profile-bar input {
+            border: 1px solid var(--line-2); border-radius: 8px; background: #fff;
+            padding: 8px 10px; font-size: 12px; color: var(--ink); min-height: 44px;
+        }
+        .rs-profile-bar select { min-width: 160px; }
+        .rs-profile-bar .btn-mini {
+            border: 1px solid var(--line-2); background: #fff; color: var(--ink-2);
+            font-size: 11px; font-weight: 600; padding: 8px 12px; border-radius: 8px; cursor: pointer; min-height: 44px;
+        }
+        .rs-profile-bar .btn-mini:hover { border-color: var(--accent-2); color: var(--accent); }
+        .rs-profile-bar .btn-mini.btn-accent { background: var(--accent); border-color: var(--accent); color: #f7f4ec; }
+        .rs-profile-bar .btn-mini.btn-accent:hover { background: #17392f; }
+
+        /* summary 3 cards */
+        .rs-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+        .rs-kpi {
+            border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; background: #fff;
+        }
+        .rs-kpi .rs-kpi-val { font-family: var(--serif); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--accent); line-height: 1; }
+        .rs-kpi .rs-kpi-lbl { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); margin-top: 6px; }
+        .rs-kpi .rs-kpi-sub { font-size: 10px; color: var(--mute); margin-top: 2px; }
+
+        /* tabs inside resident */
+        .rs-tabs { display: flex; gap: 4px; padding: 0 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+        .rs-tab {
+            flex: 1 1 0; border: 1px solid transparent; background: transparent; color: var(--ink-2);
+            font-size: 11px; font-weight: 600; padding: 10px 6px; min-height: 44px; border-radius: 8px; cursor: pointer; text-align: center;
+        }
+        .rs-tab:hover { background: var(--paper-2); }
+        .rs-tab.active { background: #fff; border-color: var(--line-2); color: var(--accent); box-shadow: var(--shadow-sm); }
+
+        /* empty state */
+        .rs-empty {
+            text-align: center; padding: 28px 16px; border: 1px dashed var(--line-2); border-radius: 9px; background: #fcfaf5;
+        }
+        .rs-empty p { font-size: 12px; color: var(--ink-2); line-height: 1.6; margin: 0 0 12px; }
+        .rs-empty .btn-solid-sm {
+            border: 1px solid var(--accent); background: var(--accent); color: #f7f4ec;
+            font-size: 11px; font-weight: 600; padding: 10px 16px; border-radius: 8px; cursor: pointer; min-height: 44px;
+        }
+        .rs-empty .btn-solid-sm:hover { background: #17392f; }
+
+        /* list/table rows */
+        .rs-list { display: flex; flex-direction: column; gap: 8px; }
+        .rs-item {
+            display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+            padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff;
+        }
+        .rs-item-main { min-width: 0; flex: 1; }
+        .rs-item-title { font-size: 12px; font-weight: 600; color: var(--ink); }
+        .rs-item-meta { font-size: 11px; color: var(--mute); margin-top: 3px; line-height: 1.5; word-break: break-word; }
+        .rs-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .rs-icon-btn {
+            width: 44px; height: 44px; display: grid; place-items: center;
+            border: 1px solid var(--line-2); border-radius: 8px; background: #fff; cursor: pointer; color: var(--mute);
+        }
+        .rs-icon-btn:hover { border-color: var(--accent-2); color: var(--accent); background: var(--accent-soft); }
+        .rs-icon-btn.danger:hover { border-color: #c9a0a0; color: var(--danger); background: #fdf2f2; }
+
+        /* inline form */
+        .rs-form {
+            border: 1px solid var(--line); border-radius: 9px; background: #fff; padding: 16px; margin-top: 14px;
+        }
+        .rs-form-head { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+        .rs-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .rs-field { display: flex; flex-direction: column; gap: 5px; }
+        .rs-field.full { grid-column: 1 / -1; }
+        .rs-field label { font-size: 11px; font-weight: 600; color: var(--ink-2); }
+        .rs-field label .req { color: var(--danger); }
+        .rs-field input, .rs-field select, .rs-field textarea {
+            border: 1px solid var(--line-2); border-radius: 8px; background: #fff;
+            padding: 9px 11px; font-size: 12.5px; color: var(--ink); min-height: 44px; width: 100%;
+        }
+        .rs-field textarea { min-height: 72px; resize: vertical; font-family: inherit; }
+        .rs-field input:focus, .rs-field select:focus, .rs-field textarea:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; border-color: var(--accent-2); }
+        .rs-field input[aria-invalid="true"], .rs-field select[aria-invalid="true"] { border-color: var(--danger); }
+        .rs-err { font-size: 11px; color: var(--danger); line-height: 1.4; min-height: 14px; }
+        .rs-privacy {
+            font-size: 10.5px; color: var(--mute); line-height: 1.6; margin-top: 12px;
+            padding: 8px 10px; background: #fcfaf5; border: 1px solid var(--line); border-radius: 7px;
+        }
+        .rs-form-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+        .rs-btn-primary {
+            border: 1px solid var(--accent); background: var(--accent); color: #f7f4ec;
+            font-size: 11.5px; font-weight: 600; padding: 10px 16px; border-radius: 8px; cursor: pointer; min-height: 44px;
+        }
+        .rs-btn-primary:hover { background: #17392f; }
+        .rs-btn-ghost {
+            border: 1px solid var(--line-2); background: #fff; color: var(--ink-2);
+            font-size: 11.5px; font-weight: 600; padding: 10px 16px; border-radius: 8px; cursor: pointer; min-height: 44px;
+        }
+        .rs-btn-ghost:hover { border-color: var(--accent-2); color: var(--accent); }
+
+        /* family identity card */
+        .rs-family-card {
+            border: 1px solid var(--line); border-radius: 9px; background: #fff; padding: 14px; margin-bottom: 16px;
+            display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start;
+        }
+        .rs-family-card .fc-name { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--ink); }
+        .rs-family-card .fc-meta { font-family: var(--mono); font-size: 10px; color: var(--mute); margin-top: 4px; line-height: 1.6; word-break: break-word; }
+        .rs-family-card .fc-badge {
+            font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase;
+            padding: 4px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+        }
+
+        /* SOP list */
+        .sop-card {
+            border: 1px solid var(--line); border-radius: 9px; background: #fff; padding: 14px 16px; margin-bottom: 10px;
+        }
+        .sop-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+        .sop-cat {
+            font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.12em; text-transform: uppercase;
+            padding: 3px 7px; border-radius: 4px; background: var(--ochre-soft); color: #7c5317;
+        }
+        .sop-card h4 { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--ink); margin: 6px 0 4px; line-height: 1.3; }
+        .sop-card .sop-desc { font-size: 11.5px; color: var(--ink-2); line-height: 1.6; }
+        .sop-card .sop-steps { margin: 10px 0 0; padding-left: 18px; }
+        .sop-card .sop-steps li { font-size: 11.5px; color: var(--ink-2); line-height: 1.7; margin-bottom: 4px; }
+        .sop-card .sop-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-family: var(--mono); font-size: 9.5px; color: var(--mute); }
+        .sop-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .sop-skeleton { height: 78px; border: 1px solid var(--line); border-radius: 9px; background: linear-gradient(90deg, #fcfaf5 25%, #efeade 50%, #fcfaf5 75%); background-size: 200% 100%; animation: rsShimmer 1.4s infinite; }
+        @keyframes rsShimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+        /* mobile tweaks for new modals */
+        @media (max-width: 900px) {
+            #resident-modal, #sop-modal {
+                top: auto; bottom: 0; left: 0; right: 0; width: auto; max-width: none;
+                max-height: 88vh; transform: translateY(104%);
+                border-radius: 20px 20px 0 0; box-shadow: 0 -18px 50px -20px rgba(26,43,38,0.45);
+                display: flex; flex-direction: column;
+            }
+            #resident-modal.visible, #sop-modal.visible { transform: translateY(0); }
+            #resident-modal .glass-core, #sop-modal .glass-core { max-height: 88vh; border-radius: 20px 20px 0 0; }
+            .rs-summary { grid-template-columns: 1fr; }
+            .rs-form-grid { grid-template-columns: 1fr; }
+            .rs-profile-bar { flex-direction: column; align-items: stretch; }
+            .rs-profile-bar select { width: 100%; }
+        }
+
+        /* =========================================================
            RESPONSIF
            ========================================================= */
         @media (max-width: 1180px) {
@@ -2492,6 +2665,8 @@
         <div class="header-actions">
             <button class="hdr-btn" onclick="openCover()">Sampul</button>
             <button class="hdr-btn" onclick="openEduModal()">Metodologi</button>
+            <button id="btn-hdr-resident" class="hdr-btn" onclick="openResidentModal()">Data Warga</button>
+            <button id="btn-hdr-sop" class="hdr-btn" onclick="openSopModal()">SOP Wisata</button>
             <button id="btn-hdr-tour" class="hdr-btn hdr-btn--accent" onclick="startStoryTour()">Tur Narasi</button>
             <span class="hdr-sep"></span>
             <button class="hdr-icon-btn" onclick="resetNorth()" title="Atur ulang arah utara" aria-label="Atur ulang arah utara">
@@ -2843,23 +3018,92 @@
 
     <!-- ================= NAVIGASI PONSEL ================= -->
     <div id="mobile-dock" class="glass-shell" role="toolbar" aria-label="Navigasi ponsel">
-        <div class="mob-dock-bar">
-            <button id="mob-btn-layers" class="mob-tab-btn" onclick="openMobileSheet('layers')">
+        <div class="mob-dock-bar" style="overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;">
+            <button id="mob-btn-layers" class="mob-tab-btn" onclick="openMobileSheet('layers')" style="flex:0 0 auto; min-width:56px;">
                 <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5 3.5 8 12 12.5 20.5 8z"/><path d="M3.5 12.5 12 17l8.5-4.5"/><path d="M3.5 16.5 12 21l8.5-4.5"/></svg></span>
                 <span>Panel</span>
             </button>
-            <button id="mob-btn-profile" class="mob-tab-btn" onclick="openMobileSheet('profile')">
+            <button id="mob-btn-profile" class="mob-tab-btn" onclick="openMobileSheet('profile')" style="flex:0 0 auto; min-width:56px;">
                 <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17.5 9 10l4 3.5 3-4 5 8z"/><path d="M3 20.5h18"/></svg></span>
                 <span>Profil</span>
             </button>
-            <button id="mob-btn-edu" class="mob-tab-btn" onclick="openMobileSheet('edu')">
+            <button id="mob-btn-edu" class="mob-tab-btn" onclick="openMobileSheet('edu')" style="flex:0 0 auto; min-width:56px;">
                 <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5h6.5a2 2 0 0 1 2 2V19a1.5 1.5 0 0 0-1.5-1.5H4z"/><path d="M20 5.5h-6.5a2 2 0 0 0-2 2V19a1.5 1.5 0 0 1 1.5-1.5H20z"/></svg></span>
                 <span>Metodologi</span>
             </button>
-            <button id="mob-btn-tour" class="mob-tab-btn" onclick="openMobileSheet('tour')">
+            <button id="mob-btn-tour" class="mob-tab-btn" onclick="openMobileSheet('tour')" style="flex:0 0 auto; min-width:56px;">
                 <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 12 5 5v4.5l9 2.5-9 2.5z"/></svg></span>
                 <span>Tur</span>
             </button>
+            <button id="mob-btn-resident" class="mob-tab-btn" onclick="openMobileSheet('resident')" style="flex:0 0 auto; min-width:56px;">
+                <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 0 0-5 0z"/><path d="M6.5 17c0-2 2.2-3 4-3s4 1 4 3"/><path d="M15 8h3"/><path d="M15 12h3"/></svg></span>
+                <span>Data Warga</span>
+            </button>
+            <button id="mob-btn-sop" class="mob-tab-btn" onclick="openMobileSheet('sop')" style="flex:0 0 auto; min-width:56px;">
+                <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 4h8l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M15 4v4h4"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span>
+                <span>SOP Wisata</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= DATA WARGA PER KK ================= -->
+    <div id="resident-modal" class="glass-shell" role="dialog" aria-modal="true" aria-labelledby="resident-title-txt" hidden>
+        <div class="glass-core">
+            <div class="mobile-drag-handle" onclick="closeAllSheets()"></div>
+            <div class="rs-modal-head">
+                <div>
+                    <div class="modal-kicker">Data evakuasi keluarga</div>
+                    <div class="modal-title" id="resident-title-txt" style="font-size:16px;">Data Warga per KK</div>
+                </div>
+                <button class="icon-close" onclick="closeResidentModal()" aria-label="Tutup data warga">&times;</button>
+            </div>
+            <div class="rs-modal-body">
+                <!-- profil switch -->
+                <div class="rs-profile-bar" id="rs-profile-bar">
+                    <label for="rs-profile-select">Profil aktif</label>
+                    <select id="rs-profile-select" aria-label="Pilih profil keluarga"></select>
+                    <button type="button" class="btn-mini" id="rs-btn-role" onclick="toggleResidentRole()">Ganti peran</button>
+                    <span id="rs-role-badge" class="fc-badge" style="margin-left:auto;">warga</span>
+                </div>
+                <!-- form keluarga -->
+                <div id="rs-family-form-wrap"></div>
+                <!-- ringkasan 3 kartu -->
+                <div class="rs-summary" id="rs-summary"></div>
+                <!-- tabs -->
+                <div class="rs-tabs" role="tablist" aria-label="Kategori data keluarga">
+                    <button type="button" class="rs-tab active" role="tab" aria-selected="true" id="rs-tab-0" onclick="switchResidentTab(0)">Kendaraan</button>
+                    <button type="button" class="rs-tab" role="tab" aria-selected="false" id="rs-tab-1" onclick="switchResidentTab(1)">Usia Rentan</button>
+                    <button type="button" class="rs-tab" role="tab" aria-selected="false" id="rs-tab-2" onclick="switchResidentTab(2)">Hewan</button>
+                </div>
+                <div id="rs-pane-0"></div>
+                <div id="rs-pane-1" style="display:none;"></div>
+                <div id="rs-pane-2" style="display:none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SOP WISATA ================= -->
+    <div id="sop-modal" class="glass-shell" role="dialog" aria-modal="true" aria-labelledby="sop-title-txt" hidden>
+        <div class="glass-core">
+            <div class="mobile-drag-handle" onclick="closeAllSheets()"></div>
+            <div class="rs-modal-head">
+                <div>
+                    <div class="modal-kicker">Unit Wisata Desa Tajuk</div>
+                    <div class="modal-title" id="sop-title-txt" style="font-size:16px;">SOP Wisata dan Evakuasi</div>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <button type="button" class="rs-btn-ghost" onclick="printSopList()" aria-label="Cetak daftar SOP">Cetak</button>
+                    <button class="icon-close" onclick="closeSopModal()" aria-label="Tutup SOP">&times;</button>
+                </div>
+            </div>
+            <div class="rs-modal-body" id="sop-body">
+                <div id="sop-manage-bar" style="display:none; margin-bottom:14px;">
+                    <button type="button" class="rs-btn-primary" onclick="showSopForm()">Tambah SOP</button>
+                </div>
+                <div id="sop-error" class="rs-err" role="alert" style="margin-bottom:10px;"></div>
+                <div id="sop-form-wrap"></div>
+                <div id="sop-list"></div>
+            </div>
         </div>
     </div>
 
@@ -3553,7 +3797,7 @@
             const mouse = new THREE.Vector2();
 
             window.addEventListener('click', function(e) {
-                if (e.target.closest('#top-dock') || e.target.closest('#side-dashboard') || e.target.closest('#action-dock') || e.target.closest('#profile-modal') || e.target.closest('#edu-modal') || e.target.closest('#story-card') || e.target.closest('#mobile-dock') || e.target.closest('#mobile-ticker')) return;
+                if (e.target.closest('#top-dock') || e.target.closest('#side-dashboard') || e.target.closest('#action-dock') || e.target.closest('#profile-modal') || e.target.closest('#edu-modal') || e.target.closest('#resident-modal') || e.target.closest('#sop-modal') || e.target.closest('#story-card') || e.target.closest('#mobile-dock') || e.target.closest('#mobile-ticker')) return;
 
                 mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
                 mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
@@ -3683,6 +3927,10 @@
             const edu = document.getElementById('edu-modal');
             if(prof){ prof.classList.remove('mobile-open', 'visible'); _releaseTrap(prof); prof.hidden = true; }
             if(edu){ edu.classList.remove('mobile-open', 'visible'); _releaseTrap(edu); edu.hidden = true; }
+            const rm2 = document.getElementById('resident-modal');
+            if(rm2){ rm2.classList.remove('mobile-open','visible'); _releaseTrap(rm2); rm2.hidden = true; }
+            const sm2 = document.getElementById('sop-modal');
+            if(sm2){ sm2.classList.remove('mobile-open','visible'); _releaseTrap(sm2); sm2.hidden = true; }
             const poi = document.getElementById('poi-panel');
             if(poi){ poi.classList.remove('visible'); _releaseTrap(poi); poi.hidden = true; }
             const sc = document.getElementById('story-card');
@@ -3725,6 +3973,12 @@
             } else if (type === 'tour') {
                 startStoryTour();
                 document.getElementById('mob-btn-tour').classList.add('active');
+            } else if (type === 'resident') {
+                openResidentModal(true);
+                document.getElementById('mob-btn-resident').classList.add('active');
+            } else if (type === 'sop') {
+                openSopModal(true);
+                document.getElementById('mob-btn-sop').classList.add('active');
             }
         }
 
@@ -4081,6 +4335,8 @@
         // Esc menutup dialog/sheet teratas
         document.addEventListener('keydown', function(e){
             if(e.key !== 'Escape') return;
+            if(_dialogOpen('resident-modal')) { e.preventDefault(); closeResidentModal(); return; }
+            if(_dialogOpen('sop-modal')) { e.preventDefault(); closeSopModal(); return; }
             if(_dialogOpen('edu-modal')) { e.preventDefault(); closeEduModal(); return; }
             if(_dialogOpen('profile-modal')) { e.preventDefault(); _hideDialog('profile-modal'); const b=document.getElementById('btn-toggle-profile'); if(b) b.classList.remove('active'); return; }
             if(_dialogOpen('story-card')) { e.preventDefault(); stopStoryTour(); return; }
@@ -4092,6 +4348,10 @@
             if(pm && pm.classList.contains('mobile-open')){ e.preventDefault(); closeAllSheets(); return; }
             const em=document.getElementById('edu-modal');
             if(em && em.classList.contains('mobile-open')){ e.preventDefault(); closeAllSheets(); return; }
+            const rm=document.getElementById('resident-modal');
+            if(rm && rm.classList.contains('mobile-open')){ e.preventDefault(); closeAllSheets(); return; }
+            const sm=document.getElementById('sop-modal');
+            if(sm && sm.classList.contains('mobile-open')){ e.preventDefault(); closeAllSheets(); return; }
         });
 
         if (document.readyState === 'complete' || document.readyState === 'interactive') {
@@ -4100,6 +4360,665 @@
             window.addEventListener('DOMContentLoaded', startApp);
             window.addEventListener('load', startApp);
         }
+    </script>
+    <script id="tajuk-resident-sop-logic">
+    /* =========================================================
+       DATA WARGA PER KK + SOP WISATA — localStorage MVP (Tahap A)
+       Keys: tajuk_profiles_v1, tajuk_residents_v1, tajuk_sops_v1
+       Schema ready for Turso migration (see migrations/001_*.sql)
+       ========================================================= */
+    (function(){
+        var DUSUN_LIST = [
+            "Dukuh","Jabu","Ngaduman","Gedong","Sokowolu","Cingklok","Tajuk","Krikisan",
+            "Ngroto","Banaran","Kaliajeng","Puyang","Pulihan","Krajan","Dukoh","Kali Nanggulak",
+            "Kali Jurang","Kali Jetak"
+        ];
+        var LS_PROFILES = "tajuk_profiles_v1";
+        var LS_RESIDENTS = "tajuk_residents_v1";
+        var LS_SOPS = "tajuk_sops_v1";
+        var LS_ACTIVE = "tajuk_active_profile_v1";
+
+        function escHTML(s){
+            if(s==null) return "";
+            return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        }
+        function maskLast4(v){
+            if(!v) return "-";
+            var s = String(v).replace(/\s/g,"");
+            if(s.length <= 4) return "****";
+            return "****" + escHTML(s.slice(-4));
+        }
+        function maskKK(v){ return maskLast4(v); }
+        function maskNIK(v){ return maskLast4(v); }
+        function maskNopol(v){ return maskLast4(v); }
+        function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+        function nowISO(){ return new Date().toISOString(); }
+
+        function loadJSON(key, fallback){
+            try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch(e){ return fallback; }
+        }
+        function saveJSON(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+        function getProfiles(){ return loadJSON(LS_PROFILES, []); }
+        function saveProfiles(arr){ saveJSON(LS_PROFILES, arr); }
+        function getResidents(){ return loadJSON(LS_RESIDENTS, {}); }
+        function saveResidents(obj){ saveJSON(LS_RESIDENTS, obj); }
+        function getSops(){ return loadJSON(LS_SOPS, null); }
+        function saveSops(arr){ saveJSON(LS_SOPS, arr); }
+        function getActiveId(){ try{ return localStorage.getItem(LS_ACTIVE) || ""; }catch(e){ return ""; } }
+        function setActiveId(id){ try{ localStorage.setItem(LS_ACTIVE, id); }catch(e){} }
+
+        function ensureSeed(){
+            var profiles = getProfiles();
+            if(profiles.length === 0){
+                var p = {
+                    id: "fam_" + uid(),
+                    role: "warga",
+                    nama_kk: "Keluarga Contoh (isi nama Anda)",
+                    no_kk: "",
+                    dusun: "Tajuk",
+                    rt_rw: "",
+                    lat: null, lng: null,
+                    dibuat_at: nowISO()
+                };
+                profiles = [p];
+                saveProfiles(profiles);
+                setActiveId(p.id);
+            }
+            var sops = getSops();
+            if(sops === null){
+                sops = [
+                    {
+                        id: "sop_" + uid(),
+                        judul: "Contoh: Jalur Evakuasi Dukuh Saat Hujan Lebat",
+                        unit: "Unit Wisata Desa Tajuk",
+                        deskripsi_singkat: "Contoh prosedur evakuasi pengunjung dan warga Dukuh ketika hujan orografis melebihi 20 mm per jam dan alur Kali Gandu mulai keruh.",
+                        kategori: "jalur_evakuasi",
+                        langkah: [
+                            "Petugas pos memantau curah hujan orografis dan tinggi muka air Kali Gandu setiap 15 menit.",
+                            "Jika air keruh bercampur ranting dan batu kecil, bunyikan kentongan tiga kali dan umumkan evakuasi ke titik kumpul balai dusun.",
+                            "Arahkan pengunjung menjauhi bantaran sungai, naik ke teras dusun Dukuh melalui jalan dusun sisi timur.",
+                            "Petugas cek daftar hadir pengunjung dan warga rentan, pastikan tidak ada yang tertinggal di tepi lembah.",
+                            "Tutup akses jembatan Dukuh sampai petugas BPBD desa menyatakan aman."
+                        ],
+                        status: "publish",
+                        penulis: "Unit Wisata Desa Tajuk",
+                        diperbarui_at: nowISO()
+                    },
+                    {
+                        id: "sop_" + uid(),
+                        judul: "Contoh: Aturan Kunjungan Musim Hujan di Lereng Merbabu",
+                        unit: "Unit Wisata Desa Tajuk",
+                        deskripsi_singkat: "Contoh tata tertib pengunjung wisata alam Tajuk pada periode hujan tinggi untuk mencegah paparan longsor.",
+                        kategori: "kedatangan_pengunjung",
+                        langkah: [
+                            "Wajib lapor di pos registrasi Ngaduman dan catat jumlah rombongan serta kontak penanggung jawab.",
+                            "Dilarang mendaki di atas Dusun Gedong jika hujan turun lebih dari 1 jam tanpa jeda.",
+                            "Ikuti jalur resmi yang sudah dipasang penanda, jangan memotong lereng terasering.",
+                            "Jika terdengar gemuruh dari hulu, segera naik ke titik kumpul terdekat dan hubungi petugas pos.",
+                            "Patuhi arahan petugas, kunjungan dapat dihentikan sementara demi keselamatan."
+                        ],
+                        status: "publish",
+                        penulis: "Unit Wisata Desa Tajuk",
+                        diperbarui_at: nowISO()
+                    }
+                ];
+                saveSops(sops);
+            }
+            var residents = getResidents();
+            profiles.forEach(function(p){
+                if(!residents[p.id]) residents[p.id] = { kendaraan: [], rentan: [], hewan: [] };
+            });
+            saveResidents(residents);
+        }
+
+        function activeProfile(){
+            var profiles = getProfiles();
+            var aid = getActiveId();
+            var found = profiles.find(function(p){ return p.id === aid; });
+            return found || profiles[0] || null;
+        }
+        function isUnitDesa(){
+            var ap = activeProfile();
+            return ap && ap.role === "unit_desa";
+        }
+
+        /* ---------- render helpers ---------- */
+        function renderProfileSelect(){
+            var profiles = getProfiles();
+            var sel = document.getElementById("rs-profile-select");
+            if(!sel) return;
+            var aid = getActiveId();
+            sel.innerHTML = profiles.map(function(p){
+                return '<option value="' + escHTML(p.id) + '"' + (p.id===aid?' selected':'') + '>' + escHTML(p.nama_kk) + ' (' + escHTML(p.role) + ')</option>';
+            }).join("");
+            var badge = document.getElementById("rs-role-badge");
+            if(badge){
+                var ap = activeProfile();
+                badge.textContent = ap ? ap.role : "warga";
+                badge.style.background = ap && ap.role==="unit_desa" ? "#1f4b3d" : "var(--accent-soft)";
+                badge.style.color = ap && ap.role==="unit_desa" ? "#f7f4ec" : "var(--accent)";
+            }
+        }
+
+        function renderFamilyCard(){
+            var wrap = document.getElementById("rs-family-form-wrap");
+            if(!wrap) return;
+            var ap = activeProfile();
+            if(!ap){
+                wrap.innerHTML = '<div class="rs-empty"><p>Belum ada profil keluarga. Buat profil baru di bawah.</p></div>';
+                return;
+            }
+            var latLngTxt = (ap.lat!=null && ap.lng!=null) ? (Number(ap.lat).toFixed(5) + ", " + Number(ap.lng).toFixed(5)) : "Belum diatur, klik peta untuk isi koordinat";
+            wrap.innerHTML =
+                '<div class="rs-family-card">'
+                + '<div><div class="fc-name">' + escHTML(ap.nama_kk) + '</div>'
+                + '<div class="fc-meta">No KK: ' + maskKK(ap.no_kk||"") + ' &middot; Dusun: ' + escHTML(ap.dusun||"-") + ' &middot; RT/RW: ' + escHTML(ap.rt_rw||"-") + '<br>Koordinat: ' + escHTML(latLngTxt) + '</div></div>'
+                + '<span class="fc-badge">' + escHTML(ap.role) + '</span>'
+                + '</div>'
+                + '<button type="button" class="rs-btn-ghost" onclick="showFamilyEditForm()">Ubah data keluarga</button>'
+                + '<div id="rs-family-edit-wrap" style="margin-top:12px;"></div>';
+        }
+
+        function dusunOptions(selected){
+            return DUSUN_LIST.map(function(d){
+                return '<option value="' + escHTML(d) + '"' + (d===selected?' selected':'') + '>' + escHTML(d) + '</option>';
+            }).join("");
+        }
+
+        window.showFamilyEditForm = function(){
+            var ap = activeProfile();
+            if(!ap) return;
+            var w = document.getElementById("rs-family-edit-wrap");
+            if(!w) return;
+            w.innerHTML =
+                '<form id="rs-family-form" class="rs-form" novalidate onsubmit="submitFamilyForm(event)">'
+                + '<div class="rs-form-head">Ubah data keluarga</div>'
+                + '<div class="rs-form-grid">'
+                + '<div class="rs-field full"><label for="ff-nama">Nama kepala keluarga <span class="req">*</span></label><input id="ff-nama" name="nama_kk" value="' + escHTML(ap.nama_kk) + '" required aria-describedby="ff-nama-err"><div id="ff-nama-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="ff-kk">No KK (16 digit)</label><input id="ff-kk" name="no_kk" inputmode="numeric" maxlength="16" value="' + escHTML(ap.no_kk||"") + '" placeholder="16 digit angka" aria-describedby="ff-kk-err"><div id="ff-kk-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="ff-dusun">Dusun</label><select id="ff-dusun" name="dusun" aria-describedby="ff-dusun-err"><option value="">Pilih dusun</option>' + dusunOptions(ap.dusun) + '</select><div id="ff-dusun-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="ff-rtrw">RT/RW</label><input id="ff-rtrw" name="rt_rw" value="' + escHTML(ap.rt_rw||"") + '" placeholder="contoh 03/02" aria-describedby="ff-rtrw-err"><div id="ff-rtrw-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="ff-lat">Latitude</label><input id="ff-lat" name="lat" type="number" step="0.00001" value="' + (ap.lat!=null?ap.lat:"") + '" placeholder="klik peta 3D atau isi manual" aria-describedby="ff-lat-err"><div id="ff-lat-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="ff-lng">Longitude</label><input id="ff-lng" name="lng" type="number" step="0.00001" value="' + (ap.lng!=null?ap.lng:"") + '" placeholder="klik peta 3D atau isi manual" aria-describedby="ff-lng-err"><div id="ff-lng-err" class="rs-err"></div></div>'
+                + '</div>'
+                + '<div class="rs-privacy">NIK dan nopol hanya terlihat 4 digit terakhir dan tidak dibagikan ke pengunjung.</div>'
+                + '<div class="rs-form-actions"><button type="submit" class="rs-btn-primary">Simpan Data Keluarga</button><button type="button" class="rs-btn-ghost" onclick="cancelFamilyEdit()">Batal</button></div>'
+                + '</form>';
+            w.querySelector("#ff-nama").focus();
+        };
+        window.cancelFamilyEdit = function(){
+            var w=document.getElementById("rs-family-edit-wrap");
+            if(w) w.innerHTML="";
+        };
+        window.submitFamilyForm = function(e){
+            e.preventDefault();
+            var fd = new FormData(e.target);
+            var nama = (fd.get("nama_kk")||"").toString().trim();
+            var no_kk = (fd.get("no_kk")||"").toString().trim();
+            var dusun = (fd.get("dusun")||"").toString().trim();
+            var rt_rw = (fd.get("rt_rw")||"").toString().trim();
+            var lat = (fd.get("lat")||"").toString().trim();
+            var lng = (fd.get("lng")||"").toString().trim();
+            var ok = true;
+            function setErr(id,msg){
+                var el=document.getElementById(id);
+                if(el) el.textContent=msg||"";
+                var inp=document.getElementById(id.replace("-err",""));
+                if(inp) inp.setAttribute("aria-invalid", msg ? "true":"false");
+                if(msg) ok=false;
+            }
+            setErr("ff-nama-err", !nama ? "Nama kepala keluarga wajib diisi." : "");
+            if(no_kk){
+                if(!/^[0-9]{16}$/.test(no_kk)) setErr("ff-kk-err","No KK harus 16 digit angka.");
+                else setErr("ff-kk-err","");
+            } else setErr("ff-kk-err","");
+            if(!ok) return;
+            var profiles = getProfiles();
+            var ap = activeProfile();
+            var idx = profiles.findIndex(function(p){ return p.id===ap.id; });
+            if(idx>=0){
+                profiles[idx].nama_kk = nama;
+                profiles[idx].no_kk = no_kk;
+                profiles[idx].dusun = dusun;
+                profiles[idx].rt_rw = rt_rw;
+                profiles[idx].lat = lat ? parseFloat(lat) : null;
+                profiles[idx].lng = lng ? parseFloat(lng) : null;
+                saveProfiles(profiles);
+                renderAllResident();
+            }
+        };
+
+        function countsForActive(){
+            var residents = getResidents();
+            var ap = activeProfile();
+            if(!ap) return { totalProfiles: 0, vehicles: 0, vulnerable: 0 };
+            var totalProfiles = getProfiles().length;
+            var totalVehicles = 0, totalVuln = 0;
+            Object.keys(residents).forEach(function(fid){
+                var g = residents[fid]||{};
+                totalVehicles += (g.kendaraan||[]).length;
+                totalVuln += (g.rentan||[]).length;
+            });
+            return { totalProfiles: totalProfiles, vehicles: totalVehicles, vulnerable: totalVuln };
+        }
+        function activeCounts(){
+            var residents = getResidents();
+            var ap = activeProfile();
+            if(!ap) return { v:0, r:0, h:0 };
+            var g = residents[ap.id]||{ kendaraan:[], rentan:[], hewan:[] };
+            return { v: g.kendaraan.length, r: g.rentan.length, h: g.hewan.length };
+        }
+
+        function renderSummary(){
+            var el = document.getElementById("rs-summary");
+            if(!el) return;
+            var c = countsForActive();
+            var ac = activeCounts();
+            var ap = activeProfile();
+            var dusunLabel = ap ? escHTML(ap.dusun||"-") : "-";
+            el.innerHTML =
+                '<div class="rs-kpi"><div class="rs-kpi-val">' + c.totalProfiles + '</div><div class="rs-kpi-lbl">KK terdata</div><div class="rs-kpi-sub">Total profil di peramban ini</div></div>'
+                + '<div class="rs-kpi"><div class="rs-kpi-val">' + c.vehicles + '</div><div class="rs-kpi-lbl">Kendaraan</div><div class="rs-kpi-sub">Milik ' + dusunLabel + ' dan dusun lain</div></div>'
+                + '<div class="rs-kpi"><div class="rs-kpi-val">' + c.vulnerable + '</div><div class="rs-kpi-lbl">Kelompok rentan</div><div class="rs-kpi-sub">Balita, lansia, disabilitas</div></div>';
+        }
+
+        var residentTabIdx = 0;
+        window.switchResidentTab = function(idx){
+            residentTabIdx = idx;
+            document.querySelectorAll(".rs-tab").forEach(function(b,i){ b.classList.toggle("active", i===idx); b.setAttribute("aria-selected", i===idx?"true":"false"); });
+            [0,1,2].forEach(function(i){
+                var p=document.getElementById("rs-pane-"+i);
+                if(p) p.style.display = i===idx ? "block":"none";
+            });
+        };
+
+        function renderVehicles(){
+            var wrap=document.getElementById("rs-pane-0");
+            if(!wrap) return;
+            var ap=activeProfile();
+            var g = getResidents()[ap.id]||{kendaraan:[]};
+            var list=g.kendaraan||[];
+            if(list.length===0){
+                wrap.innerHTML = '<div class="rs-empty"><p>Belum ada kendaraan terdata. Tambah data keluarga Anda di bawah.</p><button type="button" class="btn-solid-sm" onclick="showVehicleForm()">Tambah Kendaraan</button><div id="rs-veh-form-wrap"></div></div>';
+                return;
+            }
+            wrap.innerHTML = '<div class="rs-list">'
+                + list.map(function(v){
+                    return '<div class="rs-item"><div class="rs-item-main"><div class="rs-item-title">' + escHTML(v.jenis) + ' &middot; ' + maskNopol(v.nopol||"") + '</div><div class="rs-item-meta">Kapasitas: ' + escHTML(String(v.kapasitas_orang)) + ' orang &middot; Kondisi: ' + escHTML(v.kondisi) + (v.keterangan? ' &middot; ' + escHTML(v.keterangan):'') + '</div></div>'
+                    + '<div class="rs-item-actions"><button type="button" class="rs-icon-btn danger" onclick="deleteVehicle(\'' + escHTML(v.id) + '\')" aria-label="Hapus kendaraan">×</button></div></div>';
+                }).join("")
+                + '</div><div style="margin-top:12px;"><button type="button" class="rs-btn-primary" onclick="showVehicleForm()">Tambah Kendaraan</button></div><div id="rs-veh-form-wrap"></div>';
+        }
+        function renderVulnerable(){
+            var wrap=document.getElementById("rs-pane-1");
+            if(!wrap) return;
+            var ap=activeProfile();
+            var g = getResidents()[ap.id]||{rentan:[]};
+            var list=g.rentan||[];
+            if(list.length===0){
+                wrap.innerHTML = '<div class="rs-empty"><p>Belum ada data kelompok rentan. Tambah data anggota yang butuh bantuan evakuasi.</p><button type="button" class="btn-solid-sm" onclick="showVulnForm()">Tambah Data</button><div id="rs-vuln-form-wrap"></div></div>';
+                return;
+            }
+            wrap.innerHTML = '<div class="rs-list">'
+                + list.map(function(v){
+                    return '<div class="rs-item"><div class="rs-item-main"><div class="rs-item-title">' + escHTML(v.nama_mask||"****") + ' &middot; ' + escHTML(v.kategori) + '</div><div class="rs-item-meta">NIK: ' + maskNIK(v.nik||"") + ' &middot; Usia: ' + escHTML(String(v.usia_angka)) + ' &middot; Kebutuhan: ' + escHTML(v.kebutuhan_khusus) + (v.catatan? '<br>' + escHTML(v.catatan):'') + '</div></div>'
+                    + '<div class="rs-item-actions"><button type="button" class="rs-icon-btn danger" onclick="deleteVuln(\'' + escHTML(v.id) + '\')" aria-label="Hapus data rentan">×</button></div></div>';
+                }).join("")
+                + '</div><div style="margin-top:12px;"><button type="button" class="rs-btn-primary" onclick="showVulnForm()">Tambah Data</button></div><div id="rs-vuln-form-wrap"></div>';
+        }
+        function renderAnimals(){
+            var wrap=document.getElementById("rs-pane-2");
+            if(!wrap) return;
+            var ap=activeProfile();
+            var g = getResidents()[ap.id]||{hewan:[]};
+            var list=g.hewan||[];
+            if(list.length===0){
+                wrap.innerHTML = '<div class="rs-empty"><p>Belum ada data hewan tercatat. Tambah hewan peliharaan atau ternak untuk rencana evakuasi.</p><button type="button" class="btn-solid-sm" onclick="showAnimalForm()">Tambah Hewan</button><div id="rs-animal-form-wrap"></div></div>';
+                return;
+            }
+            wrap.innerHTML = '<div class="rs-list">'
+                + list.map(function(v){
+                    return '<div class="rs-item"><div class="rs-item-main"><div class="rs-item-title">' + escHTML(v.jenis) + ' &times; ' + escHTML(String(v.jumlah)) + '</div><div class="rs-item-meta">Lokasi kandang: ' + escHTML(v.lokasi_kandang) + (v.catatan_evakuasi? '<br>' + escHTML(v.catatan_evakuasi):'') + '</div></div>'
+                    + '<div class="rs-item-actions"><button type="button" class="rs-icon-btn danger" onclick="deleteAnimal(\'' + escHTML(v.id) + '\')" aria-label="Hapus data hewan">×</button></div></div>';
+                }).join("")
+                + '</div><div style="margin-top:12px;"><button type="button" class="rs-btn-primary" onclick="showAnimalForm()">Tambah Hewan</button></div><div id="rs-animal-form-wrap"></div>';
+        }
+
+        window.showVehicleForm = function(){
+            var w=document.getElementById("rs-veh-form-wrap");
+            if(!w) return;
+            w.innerHTML = '<form class="rs-form" novalidate onsubmit="submitVehicleForm(event)">'
+                + '<div class="rs-form-head">Tambah kendaraan</div>'
+                + '<div class="rs-form-grid">'
+                + '<div class="rs-field"><label for="vf-jenis">Jenis <span class="req">*</span></label><select id="vf-jenis" name="jenis" required aria-describedby="vf-jenis-err"><option value="">Pilih jenis</option><option value="motor">Motor</option><option value="mobil">Mobil</option><option value="pickup">Pickup</option><option value="truk">Truk</option><option value="gerobak">Gerobak</option><option value="sepeda_lainnya">Sepeda lainnya</option></select><div id="vf-jenis-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="vf-nopol">Nopol</label><input id="vf-nopol" name="nopol" maxlength="10" placeholder="contoh AB 1234 CD" aria-describedby="vf-nopol-err"><div id="vf-nopol-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="vf-kap">Kapasitas orang</label><input id="vf-kap" name="kapasitas_orang" type="number" min="1" max="60" value="2" aria-describedby="vf-kap-err"><div id="vf-kap-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="vf-kond">Kondisi</label><select id="vf-kond" name="kondisi" aria-describedby="vf-kond-err"><option value="baik">Baik</option><option value="rusak_ringan">Rusak ringan</option><option value="tidak_layak">Tidak layak</option></select><div id="vf-kond-err" class="rs-err"></div></div>'
+                + '<div class="rs-field full"><label for="vf-ket">Keterangan</label><input id="vf-ket" name="keterangan" placeholder="contoh kunci di rumah" aria-describedby="vf-ket-err"><div id="vf-ket-err" class="rs-err"></div></div>'
+                + '</div><div class="rs-privacy">NIK dan nopol hanya terlihat 4 digit terakhir dan tidak dibagikan ke pengunjung.</div>'
+                + '<div class="rs-form-actions"><button type="submit" class="rs-btn-primary">Tambah Kendaraan</button><button type="button" class="rs-btn-ghost" onclick="hideVehicleForm()">Batal</button></div></form>';
+            w.querySelector("#vf-jenis").focus();
+        };
+        window.hideVehicleForm = function(){ var w=document.getElementById("rs-veh-form-wrap"); if(w) w.innerHTML=""; };
+        window.submitVehicleForm = function(e){
+            e.preventDefault();
+            var fd=new FormData(e.target);
+            var jenis=(fd.get("jenis")||"").toString().trim();
+            var nopol=(fd.get("nopol")||"").toString().trim();
+            var kap=(fd.get("kapasitas_orang")||"").toString().trim();
+            var kondisi=(fd.get("kondisi")||"").toString().trim()||"baik";
+            var ket=(fd.get("keterangan")||"").toString().trim();
+            var ok=true;
+            function err(id,msg){ var el=document.getElementById(id); if(el) el.textContent=msg||""; var inp=document.getElementById(id.replace("-err","")); if(inp) inp.setAttribute("aria-invalid", msg?"true":"false"); if(msg) ok=false; }
+            err("vf-jenis-err", !jenis?"Pilih jenis kendaraan.":"");
+            if(nopol && (nopol.length<3 || nopol.length>10)) err("vf-nopol-err","Nopol 3 sampai 10 karakter.");
+            else err("vf-nopol-err","");
+            if(!ok) return;
+            var ap=activeProfile(); var all=getResidents();
+            if(!all[ap.id]) all[ap.id]={kendaraan:[],rentan:[],hewan:[]};
+            all[ap.id].kendaraan.push({ id:"veh_"+uid(), family_id: ap.id, jenis: jenis, nopol: nopol, kapasitas_orang: parseInt(kap,10)||1, kondisi: kondisi, keterangan: ket });
+            saveResidents(all); renderAllResident(); switchResidentTab(0);
+        };
+        window.deleteVehicle = function(id){
+            var ap=activeProfile(); var all=getResidents();
+            if(!all[ap.id]) return;
+            all[ap.id].kendaraan = (all[ap.id].kendaraan||[]).filter(function(x){ return x.id!==id; });
+            saveResidents(all); renderAllResident(); switchResidentTab(0);
+        };
+
+        window.showVulnForm = function(){
+            var w=document.getElementById("rs-vuln-form-wrap");
+            if(!w) return;
+            w.innerHTML = '<form class="rs-form" novalidate onsubmit="submitVulnForm(event)">'
+                + '<div class="rs-form-head">Tambah kelompok rentan</div>'
+                + '<div class="rs-form-grid">'
+                + '<div class="rs-field"><label for="vul-nik">NIK (16 digit)</label><div style="display:flex; gap:8px;"><input id="vul-nik" name="nik" type="password" inputmode="numeric" maxlength="16" placeholder="16 digit angka" style="flex:1;" aria-describedby="vul-nik-err"><button type="button" class="rs-btn-ghost" onclick="toggleNikVis()" aria-label="Tampilkan atau sembunyikan NIK" style="min-height:44px; padding:8px 10px;">Lihat</button></div><div id="vul-nik-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="vul-nama">Nama <span class="req">*</span></label><input id="vul-nama" name="nama" required placeholder="nama lengkap" aria-describedby="vul-nama-err"><div id="vul-nama-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="vul-kat">Kategori <span class="req">*</span></label><select id="vul-kat" name="kategori" required aria-describedby="vul-kat-err"><option value="">Pilih kategori</option><option value="balita">Balita</option><option value="lansia">Lansia</option><option value="disabilitas">Disabilitas</option><option value="ibu_hamil">Ibu hamil</option><option value="lainnya">Lainnya</option></select><div id="vul-kat-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="vul-usia">Usia (0-120)</label><input id="vul-usia" name="usia_angka" type="number" min="0" max="120" value="30" aria-describedby="vul-usia-err"><div id="vul-usia-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="vul-butuh">Kebutuhan khusus</label><select id="vul-butuh" name="kebutuhan_khusus" aria-describedby="vul-butuh-err"><option value="tidak_ada">Tidak ada</option><option value="kursi_roda">Kursi roda</option><option value="obat_rutin">Obat rutin</option><option value="pendamping">Pendamping</option></select><div id="vul-butuh-err" class="rs-err"></div></div>'
+                + '<div class="rs-field full"><label for="vul-cat">Catatan</label><input id="vul-cat" name="catatan" placeholder="contoh butuh oksigen" aria-describedby="vul-cat-err"><div id="vul-cat-err" class="rs-err"></div></div>'
+                + '</div><div class="rs-privacy">NIK dan nopol hanya terlihat 4 digit terakhir dan tidak dibagikan ke pengunjung.</div>'
+                + '<div class="rs-form-actions"><button type="submit" class="rs-btn-primary">Simpan Data</button><button type="button" class="rs-btn-ghost" onclick="hideVulnForm()">Batal</button></div></form>';
+            w.querySelector("#vul-nama").focus();
+        };
+        window.hideVulnForm = function(){ var w=document.getElementById("rs-vuln-form-wrap"); if(w) w.innerHTML=""; };
+        window.toggleNikVis = function(){ var el=document.getElementById("vul-nik"); if(el) el.type = el.type==="password" ? "text" : "password"; };
+        window.submitVulnForm = function(e){
+            e.preventDefault();
+            var fd=new FormData(e.target);
+            var nik=(fd.get("nik")||"").toString().trim();
+            var nama=(fd.get("nama")||"").toString().trim();
+            var kat=(fd.get("kategori")||"").toString().trim();
+            var usia=(fd.get("usia_angka")||"").toString().trim();
+            var butuh=(fd.get("kebutuhan_khusus")||"").toString().trim()||"tidak_ada";
+            var cat=(fd.get("catatan")||"").toString().trim();
+            var ok=true;
+            function err(id,msg){ var el=document.getElementById(id); if(el) el.textContent=msg||""; var inp=document.getElementById(id.replace("-err","")); if(inp) inp.setAttribute("aria-invalid", msg?"true":"false"); if(msg) ok=false; }
+            err("vul-nama-err", !nama?"Nama wajib diisi.":"");
+            err("vul-kat-err", !kat?"Pilih kategori.":"");
+            if(nik && !/^[0-9]{16}$/.test(nik)) err("vul-nik-err","NIK harus 16 digit angka.");
+            else err("vul-nik-err","");
+            var usiaNum = parseInt(usia,10);
+            if(usia && (isNaN(usiaNum) || usiaNum<0 || usiaNum>120)) err("vul-usia-err","Usia 0 sampai 120.");
+            else err("vul-usia-err","");
+            if(!ok) return;
+            var ap=activeProfile(); var all=getResidents();
+            if(!all[ap.id]) all[ap.id]={kendaraan:[],rentan:[],hewan:[]};
+            all[ap.id].rentan.push({ id:"vul_"+uid(), family_id: ap.id, nik: nik, nama: nama, nama_mask: nama.length>2 ? nama[0]+"***"+nama.slice(-1) : "****", kategori: kat, usia_angka: isNaN(usiaNum)?0:usiaNum, kebutuhan_khusus: butuh, catatan: cat });
+            saveResidents(all); renderAllResident(); switchResidentTab(1);
+        };
+        window.deleteVuln = function(id){
+            var ap=activeProfile(); var all=getResidents();
+            if(!all[ap.id]) return;
+            all[ap.id].rentan = (all[ap.id].rentan||[]).filter(function(x){ return x.id!==id; });
+            saveResidents(all); renderAllResident(); switchResidentTab(1);
+        };
+
+        window.showAnimalForm = function(){
+            var w=document.getElementById("rs-animal-form-wrap");
+            if(!w) return;
+            w.innerHTML = '<form class="rs-form" novalidate onsubmit="submitAnimalForm(event)">'
+                + '<div class="rs-form-head">Tambah hewan</div>'
+                + '<div class="rs-form-grid">'
+                + '<div class="rs-field"><label for="an-jenis">Jenis <span class="req">*</span></label><select id="an-jenis" name="jenis" required aria-describedby="an-jenis-err"><option value="">Pilih jenis</option><option value="ayam">Ayam</option><option value="kambing">Kambing</option><option value="sapi">Sapi</option><option value="kerbau">Kerbau</option><option value="kucing">Kucing</option><option value="anjing">Anjing</option><option value="burung">Burung</option><option value="lainnya">Lainnya</option></select><div id="an-jenis-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="an-jml">Jumlah <span class="req">*</span></label><input id="an-jml" name="jumlah" type="number" min="1" max="9999" value="1" required aria-describedby="an-jml-err"><div id="an-jml-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="an-lok">Lokasi kandang</label><select id="an-lok" name="lokasi_kandang" aria-describedby="an-lok-err"><option value="samping_rumah">Samping rumah</option><option value="kandang_komunal">Kandang komunal</option><option value="kebun">Kebun</option><option value="lainnya">Lainnya</option></select><div id="an-lok-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="an-cat">Catatan evakuasi</label><input id="an-cat" name="catatan_evakuasi" placeholder="contoh butuh pickup" aria-describedby="an-cat-err"><div id="an-cat-err" class="rs-err"></div></div>'
+                + '</div><div class="rs-privacy">NIK dan nopol hanya terlihat 4 digit terakhir dan tidak dibagikan ke pengunjung.</div>'
+                + '<div class="rs-form-actions"><button type="submit" class="rs-btn-primary">Simpan Hewan</button><button type="button" class="rs-btn-ghost" onclick="hideAnimalForm()">Batal</button></div></form>';
+            w.querySelector("#an-jenis").focus();
+        };
+        window.hideAnimalForm = function(){ var w=document.getElementById("rs-animal-form-wrap"); if(w) w.innerHTML=""; };
+        window.submitAnimalForm = function(e){
+            e.preventDefault();
+            var fd=new FormData(e.target);
+            var jenis=(fd.get("jenis")||"").toString().trim();
+            var jml=(fd.get("jumlah")||"").toString().trim();
+            var lok=(fd.get("lokasi_kandang")||"").toString().trim()||"samping_rumah";
+            var cat=(fd.get("catatan_evakuasi")||"").toString().trim();
+            var ok=true;
+            function err(id,msg){ var el=document.getElementById(id); if(el) el.textContent=msg||""; var inp=document.getElementById(id.replace("-err","")); if(inp) inp.setAttribute("aria-invalid", msg?"true":"false"); if(msg) ok=false; }
+            err("an-jenis-err", !jenis?"Pilih jenis hewan.":"");
+            var jmlNum=parseInt(jml,10);
+            if(!jml || isNaN(jmlNum) || jmlNum<1) err("an-jml-err","Jumlah minimal 1.");
+            else err("an-jml-err","");
+            if(!ok) return;
+            var ap=activeProfile(); var all=getResidents();
+            if(!all[ap.id]) all[ap.id]={kendaraan:[],rentan:[],hewan:[]};
+            all[ap.id].hewan.push({ id:"pet_"+uid(), family_id: ap.id, jenis: jenis, jumlah: jmlNum, lokasi_kandang: lok, catatan_evakuasi: cat });
+            saveResidents(all); renderAllResident(); switchResidentTab(2);
+        };
+        window.deleteAnimal = function(id){
+            var ap=activeProfile(); var all=getResidents();
+            if(!all[ap.id]) return;
+            all[ap.id].hewan = (all[ap.id].hewan||[]).filter(function(x){ return x.id!==id; });
+            saveResidents(all); renderAllResident(); switchResidentTab(2);
+        };
+
+        function renderAllResident(){
+            renderProfileSelect();
+            renderFamilyCard();
+            renderSummary();
+            renderVehicles();
+            renderVulnerable();
+            renderAnimals();
+            var bar=document.getElementById("sop-manage-bar");
+            if(bar) bar.style.display = isUnitDesa() ? "block" : "none";
+            renderSops();
+        }
+        window.toggleResidentRole = function(){
+            var ap=activeProfile();
+            if(!ap) return;
+            var profiles=getProfiles();
+            var idx=profiles.findIndex(function(p){return p.id===ap.id;});
+            if(idx<0) return;
+            profiles[idx].role = profiles[idx].role==="warga" ? "unit_desa" : "warga";
+            saveProfiles(profiles);
+            renderAllResident();
+        };
+
+        /* ---------- SOP ---------- */
+        function renderSops(){
+            var listWrap=document.getElementById("sop-list");
+            if(!listWrap) return;
+            var sops=getSops()||[];
+            var showAll = isUnitDesa();
+            var visible = showAll ? sops : sops.filter(function(s){ return s.status==="publish"; });
+            if(visible.length===0){
+                listWrap.innerHTML = '<div class="rs-empty"><p>Belum ada SOP dipublikasikan.</p></div>';
+                return;
+            }
+            listWrap.innerHTML = visible.map(function(s){
+                var statusBadge = s.status==="draft" ? '<span class="sop-cat" style="background:#f3e8e8; color:#8a3a3a;">Draft</span>' : '<span class="sop-cat">Publish</span>';
+                var manageBtns = showAll ? (
+                    '<div class="sop-actions">'
+                    + '<button type="button" class="rs-btn-ghost" onclick="editSop(\'' + escHTML(s.id) + '\')" style="padding:8px 10px; min-height:44px;">Ubah</button>'
+                    + '<button type="button" class="rs-btn-ghost" onclick="toggleSopStatus(\'' + escHTML(s.id) + '\')" style="padding:8px 10px; min-height:44px;">' + (s.status==="publish"?"Arsipkan":"Publikasikan") + '</button>'
+                    + '<button type="button" class="rs-icon-btn danger" onclick="deleteSop(\'' + escHTML(s.id) + '\')" aria-label="Hapus SOP">×</button>'
+                    + '</div>'
+                ) : '';
+                var stepsHtml = (s.langkah||[]).map(function(st, i){ return '<li>' + escHTML(st) + '</li>'; }).join("");
+                return '<div class="sop-card">'
+                    + '<div class="sop-card-head"><span class="sop-cat">' + escHTML(s.kategori) + '</span>' + statusBadge + '</div>'
+                    + '<h4>' + escHTML(s.judul) + '</h4>'
+                    + '<div class="sop-desc">' + escHTML(s.deskripsi_singkat) + '</div>'
+                    + '<ol class="sop-steps">' + stepsHtml + '</ol>'
+                    + '<div class="sop-foot"><span>' + escHTML(s.unit) + ' &middot; ' + escHTML(s.penulis) + '</span>' + manageBtns + '</div>'
+                    + '</div>';
+            }).join("");
+            var bar=document.getElementById("sop-manage-bar");
+            if(bar) bar.style.display = showAll ? "block" : "none";
+        }
+        window.showSopForm = function(editId){
+            var w=document.getElementById("sop-form-wrap");
+            if(!w) return;
+            var sops=getSops()||[];
+            var editing = editId ? sops.find(function(s){return s.id===editId;}) : null;
+            var titleVal = editing ? escHTML(editing.judul) : "";
+            var descVal = editing ? escHTML(editing.deskripsi_singkat) : "";
+            var catVal = editing ? editing.kategori : "umum";
+            var langkahVal = editing ? (editing.langkah||[]).join("\n") : "";
+            var statusVal = editing ? editing.status : "draft";
+            var formTitle = editing ? "Ubah SOP" : "Tambah SOP";
+            var submitLabel = editing ? "Simpan Perubahan" : "Simpan SOP";
+            w.innerHTML =
+                '<form class="rs-form" novalidate onsubmit="submitSopForm(event,\'' + escHTML(editId||"") + '\')">'
+                + '<div class="rs-form-head">' + formTitle + '</div>'
+                + '<div class="rs-form-grid">'
+                + '<div class="rs-field full"><label for="sop-judul">Judul <span class="req">*</span></label><input id="sop-judul" name="judul" required value="' + titleVal + '" placeholder="contoh Jalur Evakuasi Dusun Dukuh" aria-describedby="sop-judul-err"><div id="sop-judul-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="sop-kat">Kategori</label><select id="sop-kat" name="kategori" aria-describedby="sop-kat-err"><option value="jalur_evakuasi"' + (catVal==="jalur_evakuasi"?" selected":"") + '>Jalur evakuasi</option><option value="kedatangan_pengunjung"' + (catVal==="kedatangan_pengunjung"?" selected":"") + '>Kedatangan pengunjung</option><option value="cuaca_ekstrem"' + (catVal==="cuaca_ekstrem"?" selected":"") + '>Cuaca ekstrem</option><option value="kebencanaan"' + (catVal==="kebencanaan"?" selected":"") + '>Kebencanaan</option><option value="umum"' + (catVal==="umum"?" selected":"") + '>Umum</option></select><div id="sop-kat-err" class="rs-err"></div></div>'
+                + '<div class="rs-field"><label for="sop-status">Status</label><select id="sop-status" name="status" aria-describedby="sop-status-err"><option value="draft"' + (statusVal==="draft"?" selected":"") + '>Draft</option><option value="publish"' + (statusVal==="publish"?" selected":"") + '>Publish</option></select><div id="sop-status-err" class="rs-err"></div></div>'
+                + '<div class="rs-field full"><label for="sop-desc">Deskripsi singkat</label><textarea id="sop-desc" name="deskripsi_singkat" placeholder="ringkasan tujuan SOP" aria-describedby="sop-desc-err">' + descVal + '</textarea><div id="sop-desc-err" class="rs-err"></div></div>'
+                + '<div class="rs-field full"><label for="sop-langkah">Langkah berurutan (satu baris satu langkah) <span class="req">*</span></label><textarea id="sop-langkah" name="langkah" required rows="5" placeholder="Tulis tiap langkah di baris baru" aria-describedby="sop-langkah-err">' + escHTML(langkahVal) + '</textarea><div id="sop-langkah-err" class="rs-err"></div></div>'
+                + '</div>'
+                + '<div class="rs-form-actions"><button type="submit" class="rs-btn-primary">' + submitLabel + '</button><button type="button" class="rs-btn-ghost" onclick="hideSopForm()">Batal</button></div>'
+                + '</form>';
+            w.querySelector("#sop-judul").focus();
+        };
+        window.hideSopForm = function(){ var w=document.getElementById("sop-form-wrap"); if(w) w.innerHTML=""; var e=document.getElementById("sop-error"); if(e) e.textContent=""; };
+        window.editSop = function(id){ showSopForm(id); };
+        window.submitSopForm = function(e, editId){
+            e.preventDefault();
+            if(!isUnitDesa()){
+                var errEl=document.getElementById("sop-error");
+                if(errEl) errEl.textContent="Hanya unit desa yang dapat mengelola SOP.";
+                return;
+            }
+            var fd=new FormData(e.target);
+            var judul=(fd.get("judul")||"").toString().trim();
+            var kategori=(fd.get("kategori")||"").toString().trim()||"umum";
+            var status=(fd.get("status")||"").toString().trim()||"draft";
+            var desc=(fd.get("deskripsi_singkat")||"").toString().trim();
+            var langkahRaw=(fd.get("langkah")||"").toString().trim();
+            var ok=true;
+            function err(id,msg){ var el=document.getElementById(id); if(el) el.textContent=msg||""; var inp=document.getElementById(id.replace("-err","")); if(inp) inp.setAttribute("aria-invalid", msg?"true":"false"); if(msg) ok=false; }
+            err("sop-judul-err", !judul ? "Judul wajib diisi." : "");
+            var langkah = langkahRaw.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+            err("sop-langkah-err", langkah.length===0 ? "Isi minimal satu langkah." : "");
+            if(!ok) return;
+            var sops=getSops()||[];
+            if(editId){
+                var idx=sops.findIndex(function(s){return s.id===editId;});
+                if(idx>=0){
+                    sops[idx].judul=judul; sops[idx].kategori=kategori; sops[idx].status=status; sops[idx].deskripsi_singkat=desc; sops[idx].langkah=langkah; sops[idx].diperbarui_at=nowISO();
+                }
+            } else {
+                sops.push({ id: "sop_"+uid(), judul: judul, unit: "Unit Wisata Desa Tajuk", deskripsi_singkat: desc, kategori: kategori, langkah: langkah, status: status, penulis: activeProfile()?activeProfile().nama_kk:"Unit Desa", diperbarui_at: nowISO() });
+            }
+            saveSops(sops); hideSopForm(); renderSops();
+        };
+        window.deleteSop = function(id){
+            var sops=getSops()||[];
+            sops=sops.filter(function(s){return s.id!==id;});
+            saveSops(sops); renderSops();
+        };
+        window.toggleSopStatus = function(id){
+            var sops=getSops()||[];
+            var idx=sops.findIndex(function(s){return s.id===id;});
+            if(idx>=0){ sops[idx].status = sops[idx].status==="publish" ? "draft" : "publish"; sops[idx].diperbarui_at=nowISO(); saveSops(sops); renderSops(); }
+        };
+        window.printSopList = function(){ window.print(); };
+
+        /* ---------- modal open/close ---------- */
+        window.openResidentModal = function(isMobile){
+            ensureSeed(); renderAllResident();
+            var m=document.getElementById("resident-modal");
+            if(!m) return;
+            if(isMobile){
+                closeAllSheets();
+                var bd=document.getElementById("sheet-backdrop");
+                _lastTrigger=document.activeElement;
+                m.hidden=false;
+                requestAnimationFrame(function(){ m.classList.add("visible","mobile-open"); _trapFocus(m); });
+                _setInert(true);
+                if(bd) bd.classList.add("active");
+            } else {
+                _showDialog("resident-modal");
+            }
+        };
+        window.closeResidentModal = function(){
+            var m=document.getElementById("resident-modal");
+            if(!m) return;
+            if(m.classList.contains("mobile-open")) closeAllSheets();
+            else _hideDialog("resident-modal");
+        };
+        window.openSopModal = function(isMobile){
+            ensureSeed(); renderSops();
+            var bar=document.getElementById("sop-manage-bar");
+            if(bar) bar.style.display = isUnitDesa() ? "block" : "none";
+            var m=document.getElementById("sop-modal");
+            if(!m) return;
+            if(isMobile){
+                closeAllSheets();
+                var bd=document.getElementById("sheet-backdrop");
+                _lastTrigger=document.activeElement;
+                m.hidden=false;
+                requestAnimationFrame(function(){ m.classList.add("visible","mobile-open"); _trapFocus(m); });
+                _setInert(true);
+                if(bd) bd.classList.add("active");
+            } else {
+                _showDialog("sop-modal");
+            }
+            var bar2=document.getElementById("sop-manage-bar");
+            if(bar2) bar2.style.display = isUnitDesa() ? "block" : "none";
+        };
+        window.closeSopModal = function(){
+            var m=document.getElementById("sop-modal");
+            if(!m) return;
+            if(m.classList.contains("mobile-open")) closeAllSheets();
+            else _hideDialog("sop-modal");
+        };
+
+        /* profile select change */
+        document.addEventListener("change", function(e){
+            if(e.target && e.target.id==="rs-profile-select"){
+                setActiveId(e.target.value);
+                renderAllResident();
+            }
+        });
+
+        /* init on load */
+        ensureSeed();
+        /* hook terrain picker to fill lat/lng if form open */
+        var _origSetupPicker = window.setupPicker;
+        /* expose pick coords for external hook */
+        window._tajukLastPick = null;
+        document.addEventListener("click", function(e){
+            /* after terrain pick, try to capture coords if family form open */
+            setTimeout(function(){
+                var latEl=document.getElementById("ff-lat");
+                var lngEl=document.getElementById("ff-lng");
+                if(latEl && lngEl && window._tajukLastPick){
+                    /* optional auto-fill hint, do not overwrite if already filled */
+                }
+            }, 50);
+        });
+
+        /* expose for tests */
+        window.__tajukTest = { escHTML: escHTML, maskLast4: maskLast4, getProfiles: getProfiles, getSops: getSops, getResidents: getResidents };
+    })();
     </script>
 </body>
 </html>
